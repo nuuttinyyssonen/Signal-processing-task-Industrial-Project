@@ -2,18 +2,30 @@
 
 ## Setup
 
-The data is not stored in the repo (the `data/` folder is gitignored). To run the code:
+Create and activate a virtual environment from the repository root, then install
+the application dependencies. The activation command depends on your operating
+system.
 
-1. Get the example signal CSV from moodle.
-2. Put it in the `data/` folder and rename it to `example_signal.csv`
-   (the original name `IDP_signal_example_[sami_dmitry_september2023].csv` contains
-   square brackets that can cause problems in the terminal).
-3. Install dependencies: `pip install numpy pandas scipy matplotlib pytest customtkinter`
+macOS (Terminal):
 
- !!! ADDED customtkinter to dependencies !!!
+```sh
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install numpy pandas scipy matplotlib pytest customtkinter
+python src/main.py
+```
 
-## Running the application
-`python src/main.py`
+Windows (PowerShell):
+
+```powershell
+py -m venv .venv
+.venv\Scripts\Activate.ps1
+python -m pip install numpy pandas scipy matplotlib pytest customtkinter
+python src\main.py
+```
+
+The `.venv` directory is a local development environment and is not required
+for users running the packaged macOS or Windows application.
 
 ## Building a macOS application archive
 

@@ -21,13 +21,9 @@ class ControlsPanel(ctk.CTkFrame):
         self.on_change = on_change
 
         self.channel_var = ctk.StringVar(value="sensor2")
-        self.window_var = ctk.StringVar(value="10 min")
-        self.envelope_var = ctk.BooleanVar(value=True)
-        self.grid_var = ctk.BooleanVar(value=True)
         self.cwt_enabled_var = ctk.BooleanVar(value=False)
 
         self._build_channel_card()
-        self._build_window_card()
         self._build_peak_card()
 
     # ---------------------------------------------------------- julkinen
@@ -60,20 +56,6 @@ class ControlsPanel(ctk.CTkFrame):
         if self.on_change:
             self.on_change()
 
-    def _checkbox(self, parent, text, var):
-        ctk.CTkCheckBox(
-            parent,
-            text=text,
-            variable=var,
-            fg_color=TEAL,
-            hover_color=TEAL_HOVER,
-            checkbox_width=16,
-            checkbox_height=16,
-            corner_radius=3,
-            font=ctk.CTkFont(size=12),
-            command=self._changed,
-        ).pack(anchor="w", padx=12, pady=3)
-
     def _build_channel_card(self):
         c = make_card(self)
         c.pack(fill="x", pady=(0, 10))
@@ -95,31 +77,6 @@ class ControlsPanel(ctk.CTkFrame):
                 font=ctk.CTkFont(size=12),
                 command=self._changed,
             ).pack(anchor="w", padx=12, pady=3)
-        ctk.CTkFrame(c, fg_color="transparent", height=6).pack()
-
-    def _build_window_card(self):
-        c = make_card(self)
-        c.pack(fill="x", pady=(0, 10))
-        section_label(c, "DETAIL WINDOW").pack(fill="x", padx=12, pady=(10, 4))
-
-        small_label(c, "Window length").pack(fill="x", padx=12)
-        ctk.CTkOptionMenu(
-            c,
-            values=["1 min", "5 min", "10 min", "30 min", "1 h"],
-            variable=self.window_var,
-            fg_color=CARD,
-            button_color=BORDER,
-            button_hover_color="#d1d5db",
-            text_color=TEXT,
-            dropdown_text_color=TEXT,
-            dropdown_fg_color=CARD,
-            height=30,
-            corner_radius=4,
-            command=self._changed,
-        ).pack(fill="x", padx=12, pady=(2, 8))
-
-        self._checkbox(c, "Min/max envelope", self.envelope_var)
-        self._checkbox(c, "Grid", self.grid_var)
         ctk.CTkFrame(c, fg_color="transparent", height=6).pack()
 
     def _build_peak_card(self):
