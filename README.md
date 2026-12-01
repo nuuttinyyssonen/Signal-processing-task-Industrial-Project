@@ -18,7 +18,7 @@ python src/main.py
 Windows (PowerShell):
 
 ```powershell
-py -m venv .venv
+python -m venv .venv
 .venv\Scripts\Activate.ps1
 python -m pip install numpy pandas scipy matplotlib pytest customtkinter
 python src\main.py
