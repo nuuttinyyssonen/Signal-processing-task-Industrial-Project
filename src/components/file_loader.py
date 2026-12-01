@@ -33,7 +33,7 @@ class FileLoaderCard(ctk.CTkFrame):
             anchor="w",
         )
         self.file_name_label.pack(fill="x", padx=12, pady=(4, 0))
-        self.file_info_label = small_label(self, "Choose a .csv or .u16 file")
+        self.file_info_label = small_label(self, "Choose a .csv, .u16, or .f32 file")
         self.file_info_label.pack(fill="x", padx=12)
 
         ctk.CTkButton(

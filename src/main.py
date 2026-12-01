@@ -53,6 +53,7 @@ class main(ctk.CTk):
             on_processing_changed=self.on_processing_changed,
         )
         self.file_loader.pack(fill="x", pady=(0, 10))
+        self.file_loader.status_label.configure(text="Choose a signal file")
 
         self.controls = ControlsPanel(sidebar, on_change=self.on_controls_changed)
         self.controls.pack(fill="x")
@@ -66,18 +67,6 @@ class main(ctk.CTk):
 
         self.plots = PlotsPanel(main_frame)
         self.plots.grid(row=0, column=0, sticky="nsew", pady=(0, 10))
-
-        try:
-            self.plots.load_and_plot_binary(
-                "data/example_out",
-                channel=self.controls.get_settings()["channel"],
-            )
-        except FileNotFoundError:
-            self.file_loader.status_label.configure(text="Choose a signal file")
-        except Exception as error:
-            self.file_loader.status_label.configure(
-                text=f"Startup load failed: {error}"
-            )
 
         self.results = ResultsPanel(main_frame)
         self.results.grid(row=1, column=0, sticky="nsew")

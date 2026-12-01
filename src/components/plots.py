@@ -147,7 +147,7 @@ class PlotsPanel(ctk.CTkFrame):
 
     def load_and_plot_binary(
         self,
-        output_dir="data/example_out",
+        output_dir,
         channel="sensor2",
         on_overview_ready=None,
     ):
